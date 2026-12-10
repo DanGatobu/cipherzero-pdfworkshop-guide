@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF page range cheat sheet</title><meta name="description" content="How to write page ranges for splitting, extracting, deleting and reordering PDF pages, plus a few habits that save rework.">
+<style>:root{--bg:#fff;--fg:#1d2330;--mut:#5b6475;--ac:#1f5fd1;--card:#f4f6fa;--bd:#dde2ec}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e6e9f0;--mut:#9aa4b6;--ac:#7aa7ff;--card:#1b202b;--bd:#2c3342}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.25rem;margin:1.8em 0 .5em}
+p,li{color:var(--fg)}.lead{color:var(--mut)}a{color:var(--ac)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+code{background:var(--card);padding:.1em .35em;border-radius:4px}pre{background:var(--card);border:1px solid var(--bd);padding:12px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.tablewrap{overflow-x:auto}footer{margin-top:2.5em;padding-top:1em;border-top:1px solid var(--bd);color:var(--mut);font-size:.9rem}</style></head><body><main>
+<h1>PDF page range cheat sheet</h1>
+<p class="lead">How to write page ranges for splitting, extracting, deleting and reordering PDF pages, plus a few habits that save rework.</p>
+<h2>The basic syntax</h2>
+<p>Most PDF tools accept the same small grammar. Pages are counted from 1 on the first physical page, not from the number printed on the page.</p>
+<div class="tablewrap"><table><tr><th>You write</th><th>You get</th></tr>
+<tr><td><code>5</code></td><td>Page 5 only</td></tr>
+<tr><td><code>3-7</code></td><td>Pages 3, 4, 5, 6, 7</td></tr>
+<tr><td><code>1,4,9</code></td><td>Pages 1, 4 and 9, in that order</td></tr>
+<tr><td><code>1-3,8,10-12</code></td><td>Three pieces joined: 1 to 3, then 8, then 10 to 12</td></tr>
+<tr><td><code>9-</code></td><td>Page 9 to the last page (open-ended; not every tool supports it)</td></tr></table></div>
+<p>If a tool does not support open-ended ranges, look up the page count first and write the last page number out.</p>
+<h2>Physical page vs printed number</h2>
+<p>A scanned book often has a cover and front matter before "page 1". If the printed number 1 sits on the 6th sheet, printed page 40 is physical page 45. Always use the page thumbnails or the reader's page box, not the number in the footer.</p>
+<h2>Common jobs</h2>
+<ul>
+<li><strong>Extract a chapter.</strong> Chapter on printed pages 40 to 62 with a 5-page offset: range <code>45-67</code>.</li>
+<li><strong>Remove a cover and a blank back page.</strong> Delete <code>1</code> and the last page, or extract <code>2-N</code> where N is the second last page.</li>
+<li><strong>Odd and even pages.</strong> Duplex scans sometimes arrive as two files, fronts and backs. Merge them, then reorder so that front 1, back 1, front 2, back 2 alternate. Reversing the back file first is needed when the backs were scanned last-to-first.</li>
+<li><strong>Split into equal parts.</strong> A 120-page file into 4 parts is ranges <code>1-30</code>, <code>31-60</code>, <code>61-90</code>, <code>91-120</code>.</li>
+<li><strong>Split by size.</strong> Email limits are by file size, not pages. Compress first, then split if it is still too large.</li>
+</ul>
+<h2>Order matters when merging</h2>
+<p>A range such as <code>5,1-3</code> normally keeps the order you typed, so page 5 comes first. Check the preview before downloading; a wrong order is the most common reason people redo a merge.</p>
+<h2>Habits that save rework</h2>
+<ol>
+<li>Keep the original file untouched and work on a copy.</li>
+<li>Do destructive steps (delete, redact, flatten) last, after merge and reorder.</li>
+<li>Name outputs with the range, for example <code>report_p45-67.pdf</code>.</li>
+<li>Open the result and scroll the first and last page before sending it.</li>
+<li>For confidential files, check how a tool handles uploads and how long it keeps them.</li>
+</ol>
+<h2>Try it</h2>
+<p>These steps map onto the <a href="https://www.pdfworkshop.sbs/upload/split">split</a>, <a href="https://www.pdfworkshop.sbs/upload/merge">merge</a> and <a href="https://www.pdfworkshop.sbs/upload/compress">compress</a> tools on <a href="https://www.pdfworkshop.sbs">PDF Workshop</a>, a free online PDF toolbox.</p>
+<footer>Written by Cipherzero. Related tool: <a href="https://www.pdfworkshop.sbs">PDF Workshop</a>.</footer>
+</main></body></html>
